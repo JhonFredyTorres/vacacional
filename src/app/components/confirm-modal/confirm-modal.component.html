@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-title>Eliminar destino</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="ion-text-center" style="margin-top: 32px;">
+    <ion-icon
+      name="warning-outline"
+      color="danger"
+      style="font-size: 72px;">
+    </ion-icon>
+    <h2>¿Eliminar este destino?</h2>
+    <p>
+      Se eliminará permanentemente
+      <strong>{{ nombreDestino }}</strong>
+      de tu lista. Esta acción no se puede deshacer.
+    </p>
+  </div>
+
+  <ion-button expand="block" color="danger" (click)="confirmar()">
+    Sí, eliminar
+  </ion-button>
+  <ion-button expand="block" fill="outline" color="medium" (click)="cancelar()">
+    Cancelar
+  </ion-button>
+</ion-content>

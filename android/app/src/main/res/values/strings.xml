@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Destinos Vacacionales</string>
+    <string name="title_activity_main">Destinos Vacacionales</string>
+    <string name="package_name">com.jhontorres.destinos</string>
+    <string name="custom_url_scheme">com.jhontorres.destinos</string>
+</resources>

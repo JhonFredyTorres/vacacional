@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancelar()">CANCELAR</ion-button>
+    </ion-buttons>
+    <ion-title>Valor vuelo ida y vuelta</ion-title>
+    <ion-buttons slot="end">
+      <ion-button strong="true" (click)="confirmar()">CONFIRMAR</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-item>
+    <ion-label position="stacked">Valor del vuelo ida y vuelta en USD</ion-label>
+    <ion-input
+      type="number"
+      inputmode="decimal"
+      placeholder="Ej: 400"
+      [(ngModel)]="nuevoPrecio">
+    </ion-input>
+  </ion-item>
+</ion-content>

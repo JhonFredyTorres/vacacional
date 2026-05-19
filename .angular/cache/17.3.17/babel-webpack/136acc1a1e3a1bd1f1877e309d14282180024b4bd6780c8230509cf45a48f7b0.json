@@ -1,0 +1,1 @@
+{"ast":null,"code":"export const environment = {\n  production: true,\n  openTripMap: {\n    baseUrl: 'https://api.opentripmap.com/0.1',\n    apiKey: 'aqui apikey',\n    lang: 'es'\n  }\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}

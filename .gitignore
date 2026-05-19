@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Builds
+www/
+dist/
+build/
+
+# Capacitor (carpetas nativas se generan con `cap add`)
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+ios/App/build/
+ios/App/Pods/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Credenciales locales (NUNCA subas tu API Key real al repo público)
+.env

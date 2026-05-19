@@ -1,0 +1,110 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Destinos Vacacionales</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Barra de búsqueda con debounce manejado en TypeScript -->
+  <ion-searchbar
+    placeholder="Buscar destinos..."
+    [debounce]="0"
+    (ionInput)="onBuscar($event)">
+  </ion-searchbar>
+
+  <!-- ============================================ -->
+  <!-- Resultados de la búsqueda (solo si hay texto) -->
+  <!-- ============================================ -->
+  <ion-list *ngIf="terminoBusqueda.length > 0">
+    <ion-list-header>
+      <ion-label>
+        Resultados de la búsqueda
+        <ion-note *ngIf="buscando" color="medium"> · buscando...</ion-note>
+      </ion-label>
+    </ion-list-header>
+
+    <ion-item *ngIf="!buscando && resultadosBusqueda.length === 0">
+      <ion-label color="medium">Sin resultados para "{{ terminoBusqueda }}"</ion-label>
+    </ion-item>
+
+    <ion-item *ngFor="let r of resultadosBusqueda">
+      <ion-thumbnail slot="start">
+        <img
+          [src]="r.preview?.source || 'https://via.placeholder.com/120?text=Sin+foto'"
+          alt="Foto del destino" />
+      </ion-thumbnail>
+      <ion-label>
+        <h3>{{ r.name }}</h3>
+        <p *ngIf="r.country">{{ r.country }}</p>
+      </ion-label>
+      <ion-button
+        slot="end"
+        fill="clear"
+        size="default"
+        (click)="agregarSugerido(r)"
+        aria-label="Agregar a mi lista">
+        <ion-icon name="add-circle-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <!-- ============================================ -->
+  <!-- Lista de destinos guardados por el usuario   -->
+  <!-- ============================================ -->
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Mis destinos</ion-label>
+    </ion-list-header>
+
+    <ion-item *ngIf="destinos.length === 0">
+      <ion-label color="medium">
+        Aún no tienes destinos. Búscalos arriba y agrégalos con el botón +.
+      </ion-label>
+    </ion-item>
+
+    <ion-item *ngFor="let d of destinos">
+      <ion-thumbnail slot="start">
+        <img [src]="d.imagen" alt="Foto del destino" />
+      </ion-thumbnail>
+
+      <ion-label>
+        <h3>{{ d.nombre }}</h3>
+        <!-- Pipe 'currency' de Angular: formatea 400 como $400.00 USD -->
+        <p>
+          <strong>{{ d.pais }}</strong>
+        </p>
+        <p>
+          Vuelo: {{ d.precio | currency:'USD':'symbol':'1.2-2' }}
+        </p>
+      </ion-label>
+
+      <!-- Botón avión: modal para registrar/cambiar el precio -->
+      <ion-button
+        slot="end"
+        fill="clear"
+        (click)="abrirModalPrecio(d)"
+        aria-label="Cambiar precio del vuelo">
+        <ion-icon name="airplane-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <!-- Botón cámara: reemplaza la foto del destino -->
+      <ion-button
+        slot="end"
+        fill="clear"
+        (click)="tomarFoto(d)"
+        aria-label="Tomar foto del destino">
+        <ion-icon name="camera-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <!-- Botón tacho: eliminar con confirmación -->
+      <ion-button
+        slot="end"
+        fill="clear"
+        color="danger"
+        (click)="eliminar(d)"
+        aria-label="Eliminar destino">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>
